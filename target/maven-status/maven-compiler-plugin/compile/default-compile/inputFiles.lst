@@ -1,0 +1,10 @@
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/NayePankhSupportHubApplication.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/controller/MainController.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/model/Campaign.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/model/CampaignCategory.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/model/Donation.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/model/Volunteer.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/repo/CampaignRepository.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/repo/DonationRepository.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/repo/VolunteerRepository.java
+/home/neymar-jr/NayPankhApp/src/main/java/com/example/nayepankh/service/DashboardService.java

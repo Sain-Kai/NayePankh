@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>NayePankh Support Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<div class="container pb-5">
+    <div class="hero p-4 p-md-5 mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-6 fw-bold">NayePankh Support Hub</h1>
+                <p class="lead mb-2">A simple NGO management system for donations, volunteers, campaigns, search, and reports.</p>
+                <p class="small-muted mb-0">Built around NayePankh’s focus on education, food distribution, hygiene support, and community help.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a class="btn btn-brand btn-lg" th:href="@{/reports}">View Reports</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card card-soft p-3">
+                <div class="small-muted">Donations</div>
+                <div class="h3 mb-0" th:text="${donationCount}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-soft p-3">
+                <div class="small-muted">Total Amount</div>
+                <div class="h3 mb-0" th:text="'₹' + ${totalDonations}">₹0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-soft p-3">
+                <div class="small-muted">Volunteers</div>
+                <div class="h3 mb-0" th:text="${volunteerCount}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card card-soft p-3">
+                <div class="small-muted">Active Campaigns</div>
+                <div class="h3 mb-0" th:text="${campaignCount}">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card card-soft p-4">
+                <h3 class="section-title mb-3">Add Donation</h3>
+                <form th:action="@{/donations}" th:object="${newDonation}" method="post" class="row g-3">
+                    <div class="col-md-6"><input class="form-control" th:field="*{donorName}" placeholder="Donor name"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{donorEmail}" placeholder="Email"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{phone}" placeholder="Phone"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{amount}" placeholder="Amount" type="number" step="0.01"></div>
+                    <div class="col-md-6">
+                        <select class="form-select" th:field="*{category}">
+                            <option value="">Category</option>
+                            <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{campaignName}" placeholder="Campaign name"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{donationDate}" type="date"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{paymentMode}" placeholder="UPI/Cash/Bank"></div>
+                    <div class="col-12"><textarea class="form-control" th:field="*{notes}" rows="2" placeholder="Notes"></textarea></div>
+                    <div class="col-12"><button class="btn btn-brand">Save Donation</button></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card card-soft p-4">
+                <h3 class="section-title mb-3">Add Volunteer</h3>
+                <form th:action="@{/volunteers}" th:object="${newVolunteer}" method="post" class="row g-3">
+                    <div class="col-md-6"><input class="form-control" th:field="*{fullName}" placeholder="Full name"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{email}" placeholder="Email"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{phone}" placeholder="Phone"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{city}" placeholder="City"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{skillArea}" placeholder="Skill area"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{availability}" placeholder="Availability"></div>
+                    <div class="col-md-6"><input class="form-control" th:field="*{joinedOn}" type="date"></div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" th:field="*{active}" checked>
+                            <label class="form-check-label">Active</label>
+                        </div>
+                    </div>
+                    <div class="col-12"><button class="btn btn-brand">Save Volunteer</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-6">
+            <div class="card card-soft p-4">
+                <h3 class="section-title mb-3">Recent Donations</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th>Name</th><th>Campaign</th><th>Amount</th></tr></thead>
+                        <tbody>
+                        <tr th:each="d : ${latestDonations}">
+                            <td th:text="${d.donorName}"></td>
+                            <td th:text="${d.campaignName}"></td>
+                            <td th:text="'₹' + ${d.amount}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card card-soft p-4">
+                <h3 class="section-title mb-3">Recent Volunteers</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th>Name</th><th>City</th><th>Skill</th></tr></thead>
+                        <tbody>
+                        <tr th:each="v : ${latestVolunteers}">
+                            <td th:text="${v.fullName}"></td>
+                            <td th:text="${v.city}"></td>
+                            <td th:text="${v.skillArea}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
